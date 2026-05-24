@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}Register User | Face Attendance{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0">Register New User</h2>
+</div>
+
+<div class="row">
+    <div class="col-xl-8 col-lg-10">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-header bg-white border-bottom py-3 rounded-top-4">
+                <h5 class="mb-0 fw-bold text-dark"><i class="fa-solid fa-address-card text-primary me-2"></i>User Details</h5>
+            </div>
+            <div class="card-body p-4 p-md-5">
+                <form method="POST" action="{{ url_for('users.register') }}" enctype="multipart/form-data">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label for="full_name" class="form-label fw-medium text-muted">Full Name</label>
+                            <input type="text" class="form-control form-control-lg bg-light border-0" id="full_name" name="full_name" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="employee_id" class="form-label fw-medium text-muted">Employee / Roll ID</label>
+                            <input type="text" class="form-control form-control-lg bg-light border-0" id="employee_id" name="employee_id" required>
+                        </div>
+                        <div class="col-12">
+                            <label for="department" class="form-label fw-medium text-muted">Department</label>
+                            <input type="text" class="form-control form-control-lg bg-light border-0" id="department" name="department" required>
+                        </div>
+                        
+                        <div class="col-12 mt-5">
+                            <div class="p-4 border border-dashed rounded-4 bg-light text-center" id="upload-zone">
+                                <i class="fa-solid fa-cloud-arrow-up fa-3x text-primary mb-3"></i>
+                                <h5 class="fw-bold text-dark">Upload Face Images</h5>
+                                <p class="text-muted mb-4">Select at least 5 clear images of the user's face.</p>
+                                <input type="file" class="form-control" id="images" name="images" accept="image/*" multiple required>
+                            </div>
+                            <div class="form-text text-muted mt-2"><i class="fa-solid fa-circle-info me-1"></i> Ensure good lighting and varied angles for best recognition accuracy.</div>
+                        </div>
+
+                        <div class="col-12 mt-5">
+                            <div class="d-flex gap-3">
+                                <button type="submit" class="btn btn-primary btn-lg rounded-pill px-5 shadow-sm fw-semibold" id="submit-btn">
+                                    <i class="fa-solid fa-user-plus me-2"></i> Register User
+                                </button>
+                                <a href="{{ url_for('dashboard.index') }}" class="btn btn-light btn-lg rounded-pill px-4 fw-semibold text-muted">Cancel</a>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Guidelines Sidebar -->
+    <div class="col-xl-4 col-lg-12 mt-4 mt-xl-0">
+        <div class="card shadow-sm border-0 rounded-4 bg-primary bg-opacity-10">
+            <div class="card-body p-4">
+                <h5 class="fw-bold text-primary mb-4"><i class="fa-solid fa-lightbulb me-2"></i>Registration Guidelines</h5>
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-3 d-flex align-items-start">
+                        <i class="fa-solid fa-check-circle text-success mt-1 me-3"></i>
+                        <span class="text-dark">Ensure the face is clearly visible and well-lit in all images.</span>
+                    </li>
+                    <li class="mb-3 d-flex align-items-start">
+                        <i class="fa-solid fa-check-circle text-success mt-1 me-3"></i>
+                        <span class="text-dark">Upload images with different angles (front, slight left, slight right).</span>
+                    </li>
+                    <li class="mb-3 d-flex align-items-start">
+                        <i class="fa-solid fa-check-circle text-success mt-1 me-3"></i>
+                        <span class="text-dark">Avoid wearing sunglasses, masks, or heavy makeup in registration photos.</span>
+                    </li>
+                    <li class="d-flex align-items-start">
+                        <i class="fa-solid fa-check-circle text-success mt-1 me-3"></i>
+                        <span class="text-dark">A minimum of 5 images is required for the system to generate an accurate encoding.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.border-dashed {
+    border-style: dashed !important;
+    border-width: 2px !important;
+    border-color: #dee2e6 !important;
+}
+#upload-zone {
+    transition: all 0.3s ease;
+}
+#upload-zone:hover {
+    border-color: #0d6efd !important;
+    background-color: #f8f9fa !important;
+}
+</style>
+<script>
+    const form = document.querySelector('form');
+    const submitBtn = document.getElementById('submit-btn');
+    form.addEventListener('submit', function() {
+        submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i> Processing...';
+        submitBtn.disabled = true;
+    });
+</script>
+{% endblock %}

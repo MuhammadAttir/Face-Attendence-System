@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Live Attendance | Face Attendance{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0">Live Camera Attendance</h2>
+    <div>
+        <span class="badge bg-danger rounded-pill px-3 py-2 fs-6 shadow-sm animate-pulse">
+            <i class="fa-solid fa-circle text-white me-2" style="font-size: 8px; vertical-align: middle;"></i>LIVE
+        </span>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-10 col-xl-8">
+        <div class="card shadow-lg border-0 rounded-4 overflow-hidden bg-dark">
+            <div class="card-header bg-dark border-secondary py-3 d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center">
+                    <i class="fa-solid fa-video text-primary me-2"></i>
+                    <span class="text-white fw-semibold">Webcam Feed</span>
+                </div>
+                <div class="text-white-50 small">
+                    <i class="fa-solid fa-server me-1"></i> Processing locally
+                </div>
+            </div>
+            <div class="card-body p-0 position-relative bg-black d-flex justify-content-center align-items-center" style="min-height: 480px;">
+                <!-- Video Stream -->
+                <img src="{{ url_for('attendance.video_feed') }}" class="img-fluid w-100" style="object-fit: cover;" alt="Video Stream">
+                
+                <!-- Overlay Instructions (Hidden after 5 seconds) -->
+                <div id="instruction-overlay" class="position-absolute top-50 start-50 translate-middle text-center p-4 rounded-4" style="background: rgba(0,0,0,0.7); backdrop-filter: blur(5px);">
+                    <i class="fa-solid fa-face-smile fa-3x text-white mb-3"></i>
+                    <h5 class="text-white fw-bold">Look at the camera</h5>
+                    <p class="text-white-50 mb-0">Your attendance will be marked automatically</p>
+                </div>
+            </div>
+            <div class="card-footer bg-dark border-secondary py-3 text-center">
+                <a href="{{ url_for('dashboard.index') }}" class="btn btn-outline-light rounded-pill px-4">
+                    <i class="fa-solid fa-arrow-left me-2"></i>Stop & Return
+                </a>
+            </div>
+        </div>
+        
+        <div class="alert alert-info shadow-sm rounded-4 mt-4 border-0 d-flex align-items-center">
+            <i class="fa-solid fa-circle-info fa-2x me-3 text-info"></i>
+            <div>
+                <strong>How it works:</strong> Stand directly in front of the camera. A green box will appear around your face with your name once recognized. Attendance is saved automatically in the database.
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.animate-pulse {
+    animation: pulse 2s infinite;
+}
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 1; }
+}
+</style>
+
+<script>
+    // Fade out instructions after 5 seconds
+    setTimeout(function() {
+        const overlay = document.getElementById('instruction-overlay');
+        if (overlay) {
+            overlay.style.transition = 'opacity 1s';
+            overlay.style.opacity = '0';
+            setTimeout(() => overlay.remove(), 1000);
+        }
+    }, 5000);
+</script>
+{% endblock %}

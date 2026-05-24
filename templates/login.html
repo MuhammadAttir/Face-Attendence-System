@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block auth_content %}
+<div class="row justify-content-center align-items-center min-vh-100">
+    <div class="col-md-5">
+        <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+            <div class="card-header bg-primary text-white text-center py-4 border-0">
+                <i class="fa-solid fa-face-viewfinder fa-3x mb-3"></i>
+                <h3 class="mb-0 fw-bold">Admin Login</h3>
+                <p class="text-white-50 mb-0">Face Attendance System</p>
+            </div>
+            <div class="card-body p-5 bg-white">
+                <form method="POST" action="{{ url_for('auth.login') }}">
+                    <div class="mb-4 form-floating">
+                        <input type="text" class="form-control" id="username" name="username" placeholder="Username" required>
+                        <label for="username"><i class="fa-solid fa-user text-muted me-2"></i>Username</label>
+                    </div>
+                    <div class="mb-4 form-floating">
+                        <input type="password" class="form-control" id="password" name="password" placeholder="Password" required>
+                        <label for="password"><i class="fa-solid fa-lock text-muted me-2"></i>Password</label>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg rounded-pill fw-semibold shadow-sm">
+                            Login
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer bg-light text-center py-3 border-0 text-muted small">
+                
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
